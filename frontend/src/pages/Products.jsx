@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 import api from '../api/axios';
 import ProductCard from '../components/ProductCard';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToCart } from '../redux/cartSlice';
 
 export default function Products() {
   const [products, setProducts] = useState([]);
@@ -19,6 +20,7 @@ export default function Products() {
 
   const user = useSelector((s) => s.auth.user);
   const navigate = useNavigate();
+    const dispatch = useDispatch();
 
   useEffect(() => {
     api.get('/categories').then((r) => setCategories(r.data)).catch(() => {});
@@ -51,17 +53,17 @@ export default function Products() {
     setSearch(searchInput.trim());
   };
 
-  const addToCart = async (product) => {
+   const handleAdd = async (product) => {
     if (!user) {
       navigate('/login');
       return;
     }
-    try {
-      await api.post('/cart/items', { productId: product.id, quantity: 1 });
-      setNotice(`${product.name} added to cart`);
-    } catch (e) {
-      setNotice(e.response?.data?.message || 'Could not add to cart');
-    }
+    const result = await dispatch(addToCart({ productId: product.id, quantity: 1 }));
+    setNotice(
+      addToCart.fulfilled.match(result)
+        ? `${product.name} added to cart`
+        : result.payload || 'Could not add to cart'
+    );
     setTimeout(() => setNotice(''), 2500);
   };
 
@@ -104,9 +106,9 @@ export default function Products() {
         <p className="py-10 text-center text-gray-500">No products found.</p>
       )}
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} onAdd={addToCart} />
+          <ProductCard key={p.id} product={p} onAdd={handleAdd} />
         ))}
       </div>
 
