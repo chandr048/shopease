@@ -32,7 +32,12 @@ export default function Navbar() {
                   <span className="ml-1 rounded-full bg-indigo-600 px-2 py-0.5 text-xs text-white">{cartCount}</span>
                 )}
               </Link>
-              <Link to="/orders" className="hover:text-indigo-600">My Orders</Link>
+             <Link to="/orders" className="hover:text-indigo-600">My Orders</Link>
+{user.role === 'ADMIN' && (
+  <Link to="/admin" className="font-medium text-indigo-600 hover:underline">Admin</Link>
+)}
+<span className="hidden text-gray-600 sm:inline">Hi, {user.name}</span>
+              
               <span className="hidden text-gray-600 sm:inline">Hi, {user.name}</span>
               <button onClick={handleLogout}
                 className="rounded bg-gray-900 px-3 py-1.5 text-white hover:bg-gray-700">
