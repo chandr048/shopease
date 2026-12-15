@@ -4,3 +4,5 @@
 .env
 *.env
 Thumbs.db
+
+backend/
