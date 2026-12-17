@@ -105,3 +105,6 @@ mvn test
 ## Author
 
 **Chandra Sekhar Patra**: [LinkedIn](https://www.linkedin.com/in/chandra-sekhar-patra/) · [GitHub](https://github.com/chandr048)
+
+**Live demo:** https://shopease-frontend-flax.vercel.app/
+_The backend runs on a free instance, so the first request after a quiet period can take about a minute to wake up. Payments use Razorpay test mode._
